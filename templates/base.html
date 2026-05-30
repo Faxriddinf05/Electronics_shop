@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ElectroShop{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+    <a href="/" class="logo">⚡ ElectroShop</a>
+    
+    <!-- Search -->
+    <form method="get" action="/products/" style="flex:1; max-width:400px; margin:0 30px;">
+        <div style="display:flex; gap:8px;">
+            <input type="text" name="search" placeholder="Search products..."
+                style="flex:1; padding:9px 15px; border:1px solid var(--border); border-radius:8px; background:var(--bg-primary); color:white; font-size:14px; outline:none; transition:border 0.3s;"
+                onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+            <button type="submit" class="btn btn-primary" style="padding:9px 15px;">🔍</button>
+        </div>
+    </form>
+
+    <div class="nav-links">
+        <a href="/products/">Catalog</a>
+        <a href="/cart/">🛒 Cart</a>
+        <a href="/orders/my">My Orders</a>
+        {% if user and user.is_admin %}
+        <a href="/admin/">Admin</a>
+        {% endif %}
+        {% if user %}
+        <a href="/profile">{{ user.name }}</a>
+        <a href="/auth/logout">Logout</a>
+        {% else %}
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+        {% endif %}
+    </div>
+</nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 ElectroShop. All rights reserved.</p>
+    </footer>
+</body>
+</html>

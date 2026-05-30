@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Admin - Products{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1 class="page-title" style="margin:0;">Products</h1>
+    <div>
+        <a href="/admin/products/add" class="btn btn-primary">+ Add Product</a>
+        <a href="/admin/" class="btn btn-secondary" style="margin-left:10px;">← Dashboard</a>
+    </div>
+</div>
+
+<!-- Search -->
+<form method="get" action="/admin/products" style="margin-bottom:15px;">
+    <div style="display:flex; gap:10px;">
+        <input type="text" name="search" value="{{ search or '' }}" placeholder="Search products..."
+            style="flex:1; padding:12px 20px; border:1px solid var(--border); border-radius:8px; background:var(--bg-card); color:white; font-size:15px; outline:none;">
+        <button type="submit" class="btn btn-primary">🔍 Search</button>
+        {% if search %}
+        <a href="/admin/products" class="btn btn-secondary">✕ Clear</a>
+        {% endif %}
+    </div>
+</form>
+
+<!-- Category Filter -->
+<div class="category-filter" style="margin-bottom:20px;">
+    <a href="/admin/products{% if search %}?search={{ search }}{% endif %}" class="category-btn {% if not current_category %}active{% endif %}">All</a>
+    <a href="/admin/products?category=phones{% if search %}&search={{ search }}{% endif %}" class="category-btn {% if current_category == 'phones' %}active{% endif %}">📱 Phones</a>
+    <a href="/admin/products?category=laptops{% if search %}&search={{ search }}{% endif %}" class="category-btn {% if current_category == 'laptops' %}active{% endif %}">💻 Laptops</a>
+    <a href="/admin/products?category=accessories{% if search %}&search={{ search }}{% endif %}" class="category-btn {% if current_category == 'accessories' %}active{% endif %}">🎧 Accessories</a>
+    <a href="/admin/products?category=monitors{% if search %}&search={{ search }}{% endif %}" class="category-btn {% if current_category == 'monitors' %}active{% endif %}">🖥️ Monitors</a>
+</div>
+
+<p style="color:var(--text-secondary); margin-bottom:15px; font-size:13px;">Total: {{ products|length }} products</p>
+
+{% for product in products %}
+<div class="card" style="margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+        <h3>{{ product.name }}</h3>
+        <p style="color:#888; margin-top:5px;">Category: {{ product.category }} | Stock: {{ product.stock }}</p>
+        <p style="color:var(--accent); font-weight:bold; margin-top:5px;">${{ product.price }}</p>
+    </div>
+    <div style="display:flex; gap:10px;">
+        <a href="/admin/products/edit/{{ product.id }}" class="btn btn-secondary">Edit</a>
+        <form method="post" action="/admin/products/delete/{{ product.id }}">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this product?')">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+
+{% if not products %}
+<div class="card" style="text-align:center; padding:50px;">
+    <div style="font-size:50px; margin-bottom:15px;">🔍</div>
+    <h3 style="color:var(--text-secondary);">No products found</h3>
+    <a href="/admin/products" class="btn btn-primary" style="margin-top:15px;">Show All</a>
+</div>
+{% endif %}
+
+{% endblock %}

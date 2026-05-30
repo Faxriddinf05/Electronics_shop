@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Order Placed{% endblock %}
+
+{% block content %}
+<div style="text-align:center; padding:80px 20px;">
+    <div style="font-size:100px; margin-bottom:20px; animation: pulse 1s;">✅</div>
+    <h1 style="margin-bottom:15px; color:var(--accent); text-shadow:0 0 20px rgba(0,212,255,0.3);">Order Successfully Placed!</h1>
+    <p style="color:var(--text-secondary); margin-bottom:40px; font-size:16px;">Thank you for your purchase. We will process your order shortly.</p>
+    <a href="/products/" class="btn btn-primary" style="margin-right:15px; padding:14px 30px;">Continue Shopping</a>
+    <a href="/orders/my" class="btn btn-secondary" style="padding:14px 30px;">My Orders</a>
+</div>
+{% endblock %}

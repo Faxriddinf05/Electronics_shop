@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Checkout</h1>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:25px;">
+    <div>
+        <h3 style="margin-bottom:15px; color:var(--text-secondary);">Order Summary</h3>
+        {% for item in items %}
+        <div class="card" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <p style="font-weight:bold;">{{ item.product.name }}</p>
+                <p style="color:var(--text-secondary); font-size:13px;">x{{ item.quantity }}</p>
+            </div>
+            <span style="color:var(--accent); font-weight:bold;">${{ item.product.price * item.quantity }}</span>
+        </div>
+        {% endfor %}
+        <div class="card" style="margin-top:10px; display:flex; justify-content:space-between;">
+            <span style="font-size:18px; font-weight:bold;">Total</span>
+            <span style="font-size:22px; color:var(--accent); font-weight:bold;">${{ total }}</span>
+        </div>
+    </div>
+
+    <div>
+        <h3 style="margin-bottom:15px; color:var(--text-secondary);">Delivery Details</h3>
+        <div class="card">
+            <form method="post" action="/orders/checkout">
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <input type="text" name="address" placeholder="Street, City, Country" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; font-size:16px;">✅ Confirm Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<a href="/products/" class="btn btn-secondary" style="margin-bottom:25px; display:inline-block">← Back to Catalog</a>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
+    <!-- Image -->
+    <div class="card" style="display:flex; align-items:center; justify-content:center; min-height:300px;">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width:100%; border-radius:8px; object-fit:cover;"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div style="display:none; font-size:100px;">📦</div>
+        {% else %}
+        <div style="font-size:100px;">📦</div>
+        {% endif %}
+    </div>
+
+    <!-- Info -->
+    <div>
+        <div style="color:var(--text-secondary); font-size:13px; margin-bottom:8px;">{{ product.category }}</div>
+        <h1 style="font-size:26px; margin-bottom:10px;">{{ product.name }}</h1>
+        <div class="stars" style="font-size:18px; margin-bottom:15px;">★★★★☆</div>
+        <p style="color:var(--text-secondary); line-height:1.7; margin-bottom:20px;">{{ product.description }}</p>
+
+        {% if product.discount > 0 %}
+        <div style="margin-bottom:10px;">
+            <span style="background:var(--accent-pink); color:white; padding:4px 10px; border-radius:4px; font-size:13px; font-weight:bold;">-{{ product.discount }}% OFF</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
+            <div style="font-size:36px; color:var(--accent); font-weight:bold;">${{ "%.2f"|format(product.price * (1 - product.discount/100)) }}</div>
+            <div style="color:var(--text-secondary); text-decoration:line-through; font-size:20px;">${{ product.price }}</div>
+        </div>
+        {% else %}
+        <div style="font-size:36px; color:var(--accent); font-weight:bold; margin-bottom:10px;">${{ product.price }}</div>
+        {% endif %}
+
+        <div class="stock {% if product.stock == 0 %}stock-out{% endif %}" style="margin-bottom:25px; font-size:14px;">
+            {% if product.stock > 0 %}✓ In stock: {{ product.stock }} units{% else %}✗ Out of stock{% endif %}
+        </div>
+
+        {% if product.stock > 0 %}
+        <form method="post" action="/cart/add" style="display:flex; gap:10px; align-items:center;">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"
+                style="width:80px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--bg-secondary); color:white; font-size:16px;">
+            <button type="submit" class="btn btn-primary" style="flex:1; padding:12px;">🛒 Add to Cart</button>
+        </form>
+        {% else %}
+        <button class="btn" style="background:#333; color:#666; cursor:not-allowed; width:100%; padding:12px;">Out of Stock</button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

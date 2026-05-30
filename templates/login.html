@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div style="min-height:70vh; display:flex; align-items:center; justify-content:center;">
+    <div style="width:100%; max-width:420px;">
+
+        <!-- Logo -->
+        <div style="text-align:center; margin-bottom:35px;">
+            <div style="font-size:50px; margin-bottom:10px;">⚡</div>
+            <h1 style="color:var(--accent); font-size:28px; text-shadow:0 0 20px rgba(0,212,255,0.3);">Welcome Back</h1>
+            <p style="color:var(--text-secondary); margin-top:8px;">Sign in to your ElectroShop account</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card" style="padding:40px; border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+
+            {% if error %}
+            <div class="error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/auth/login">
+                <div class="form-group">
+                    <label style="color:var(--text-secondary); font-size:13px; letter-spacing:0.5px;">EMAIL</label>
+                    <div style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:16px;">📧</span>
+                        <input type="email" name="email" placeholder="your@email.com" required
+                            style="padding-left:40px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+    <label style="color:var(--text-secondary); font-size:13px; letter-spacing:0.5px;">PASSWORD</label>
+    <div style="position:relative;">
+        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:16px;">🔒</span>
+        <input type="password" name="password" id="password" placeholder="••••••••" required
+            style="padding-left:40px; padding-right:45px;">
+        <span onclick="togglePassword('password', this)"
+            style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:18px; user-select:none;">👁️</span>
+    </div>
+</div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; font-size:16px; margin-top:10px; letter-spacing:0.5px;">
+                    Sign In →
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:25px; padding-top:25px; border-top:1px solid var(--border);">
+                <p style="color:var(--text-secondary); font-size:14px;">
+                    Don't have an account?
+                    <a href="/auth/register" style="color:var(--accent); text-decoration:none; font-weight:bold;"> Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; text-align:center;">
+            <div style="color:var(--text-secondary); font-size:12px;">
+                <div style="font-size:20px; margin-bottom:5px;">🔒</div>
+                Secure Login
+            </div>
+            <div style="color:var(--text-secondary); font-size:12px;">
+                <div style="font-size:20px; margin-bottom:5px;">⚡</div>
+                Fast Access
+            </div>
+            <div style="color:var(--text-secondary); font-size:12px;">
+                <div style="font-size:20px; margin-bottom:5px;">🛒</div>
+                Easy Shopping
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+    </div>
+</div>
+
+<script>
+function togglePassword(id, icon) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        icon.textContent = '👁️';
+    }
+}
+</script>
+
+{% endblock %}

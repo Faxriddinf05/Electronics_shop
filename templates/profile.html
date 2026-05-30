@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My Profile</h1>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:25px;">
+
+    <!-- User Info -->
+    <div class="card">
+        <div style="text-align:center; padding:20px 0;">
+            <div style="width:80px; height:80px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 15px; color:var(--bg-primary); font-weight:bold;">
+                {{ user.name[0].upper() }}
+            </div>
+            <h2 style="margin-bottom:5px;">{{ user.name }}</h2>
+            <p style="color:var(--text-secondary);">{{ user.email }}</p>
+            {% if user.is_admin %}
+            <span class="badge badge-processing" style="margin-top:10px; display:inline-block;">Admin</span>
+            {% endif %}
+        </div>
+        <hr style="border-color:var(--border); margin:20px 0;">
+        <div>
+            <p style="color:var(--text-secondary); font-size:13px; margin-bottom:5px;">MEMBER SINCE</p>
+            <p>{{ user.created_at }}</p>
+        </div>
+        <div style="margin-top:15px; display:flex; gap:10px;">
+            <a href="/orders/my" class="btn btn-primary" style="flex:1; text-align:center;">My Orders</a>
+            <a href="/cart/" class="btn btn-secondary" style="flex:1; text-align:center;">My Cart</a>
+        </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card">
+        <h3 style="margin-bottom:20px; color:var(--text-secondary);">Change Password</h3>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        {% if success %}
+        <p style="color:var(--success); background:rgba(0,255,136,0.1); padding:10px; border-radius:6px; margin-bottom:15px; text-align:center; border:1px solid rgba(0,255,136,0.3);">{{ success }}</p>
+        {% endif %}
+
+        <form method="post" action="/auth/change-password">
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" name="current_password" required>
+            </div>
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" name="new_password" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" name="confirm_password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
